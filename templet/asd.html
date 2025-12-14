@@ -1,0 +1,36 @@
+{% load static %}
+{% include "header.html" %}
+
+<section class="banner-area relative" id="home">
+    <div class="overlay overlay-bg"></div>
+    <div class="container">
+        <div class="row fullscreen d-flex justify-content-center align-items-center">
+            <div class="banner-content col-lg-8 col-md-10 justify-content-center text-center">
+
+                <h2 class="text-light mb-4">
+                    Upload a Cell Image for Classification
+                </h2>
+                <p class="text-light mb-4">
+                    Select a microscopic cell image and our model will analyze it.
+                </p>
+
+                <form action="{% url 'result' %}" method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <input type="file"
+                           name="image"
+                           accept="image/*"
+                           required
+                           class="form-control mb-3"
+                           style="max-width:400px; margin:0 auto;">
+                    <button type="submit"
+                            class="btn primary-btn header-btn text-uppercase mt-10 rounded">
+                        Predict
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% include "footer.html" %}

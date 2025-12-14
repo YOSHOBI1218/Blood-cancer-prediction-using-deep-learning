@@ -1,0 +1,199 @@
+{% load static %}
+
+{% include "header.html"%}
+
+<style>
+  :root{
+    --bg:#0b1021;
+    --ink:#e8f1ff;
+    --muted:#b9c7e6;
+    --card:rgba(255,255,255,.06);
+    --card-border:rgba(255,255,255,.18);
+    --a1:#ffd166;  /* warm */
+    --a2:#06d6a0;  /* teal */
+    --a3:#4cc9f0;  /* cyan */
+    --a4:#f72585;  /* pink */
+  }
+
+  /* Banner */
+  .banner-area{
+    position:relative;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 500px at 10% 10%, rgba(247,37,133,.16), transparent),
+      radial-gradient(800px 400px at 90% 30%, rgba(76,201,240,.14), transparent),
+      linear-gradient(180deg, #0b1021 0%, #0b142c 100%);
+  }
+  .banner-area .overlay.overlay-bg{
+    background:linear-gradient(180deg, rgba(0,0,0,.20), rgba(0,0,0,.35));
+  }
+  .hero-title{
+    font-weight:800;
+    line-height:1.15;
+    letter-spacing:.2px;
+    margin-bottom:.5rem;
+    background:linear-gradient(90deg, var(--a1), var(--a3), var(--a4));
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+  }
+  .hero-sub{
+    color:var(--muted);
+    max-width:900px;
+    font-size:1.05rem;
+  }
+  .btn-cta{
+    display:inline-block;
+    margin-top:14px;
+    padding:12px 22px;
+    border-radius:14px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.4px;
+    background:linear-gradient(90deg, var(--a2), var(--a3));
+    color:#07121f;
+    border:1px solid rgba(255,255,255,.2);
+    box-shadow:0 10px 30px rgba(76,201,240,.25);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-cta:hover{ transform:translateY(-2px); box-shadow:0 14px 36px rgba(76,201,240,.33); }
+
+  /* Sections */
+  .asd-sections{ background:linear-gradient(180deg, #0b142c 0%, #0b1021 100%); }
+  .section-card{
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:20px;
+    padding:22px;
+    color:var(--ink);
+    backdrop-filter:blur(8px);
+    box-shadow:0 12px 30px rgba(0,0,0,.25), inset 0 0 0 1px rgba(255,255,255,.03);
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .section-card:hover{ transform:translateY(-4px); box-shadow:0 16px 40px rgba(0,0,0,.28); border-color:rgba(255,255,255,.28); }
+  .title-accent{
+    font-weight:800;
+    margin-bottom:.75rem;
+    background:linear-gradient(90deg, var(--a1), var(--a3));
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .underline{
+    height:4px; width:78px; border-radius:4px; margin:8px 0 16px 0;
+    background:linear-gradient(90deg, var(--a1), var(--a2), var(--a3));
+    box-shadow:0 6px 18px rgba(76,201,240,.25);
+  }
+  .lead{ color:var(--muted); }
+
+  /* Fancy list bullets */
+  .list-check{ list-style:none; padding-left:0; margin:0; }
+  .list-check li{
+    position:relative; padding-left:34px; margin:10px 0; color:var(--ink);
+  }
+  .list-check li::before{
+    content:"";
+    position:absolute; left:0; top:6px;
+    width:20px; height:20px; border-radius:10px;
+    background:conic-gradient(from 0deg, var(--a2), var(--a3), var(--a4), var(--a2));
+    box-shadow:0 0 0 2px rgba(255,255,255,.12), 0 6px 18px rgba(247,37,133,.25);
+  }
+
+  /* Animations */
+  .reveal{ opacity:0; transform:translateY(14px); animation:fadeUp .7s ease forwards; }
+  .reveal.d1{ animation-delay:.08s } .reveal.d2{ animation-delay:.16s }
+  .reveal.d3{ animation-delay:.24s } .reveal.d4{ animation-delay:.32s }
+  @keyframes fadeUp{ to{ opacity:1; transform:none } }
+
+  /* Small screens */
+  @media (max-width: 767.98px){
+    .hero-title{ font-size:1.85rem }
+    .btn-cta{ width:100%; text-align:center }
+  }
+</style>
+
+<!-- Banner -->
+<section class="banner-area relative" id="home">
+  <div class="overlay overlay-bg"></div>
+  <div class="container">
+    <div class="row fullscreen d-flex justify-content-center align-items-center" style="min-height:60vh">
+      <div class="banner-content col-lg-10 col-md-12 justify-content-center text-center">
+        <h1 class="hero-title">Understanding Blood Cancer</h1>
+        <p class="hero-sub">
+          Blood cancer, also known as hematologic cancer, affects the production and function of blood cells. It includes
+          leukemia, lymphoma, and myeloma, each affecting the body differently and requiring specialized treatment.
+        </p>
+        <a href="#learn-more" class="btn-cta">Learn More</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Content Sections -->
+<section id="learn-more" class="asd-sections section-gap">
+  <div class="container">
+    <div class="row g-4">
+
+      <div class="col-lg-6 mb-4 reveal d1">
+        <div class="section-card">
+          <h2 class="title-accent">Introduction</h2>
+          <div class="underline"></div>
+          <p class="lead">
+           Blood cancer is a type of cancer that starts in the bone marrow or lymphatic system and disrupts normal blood cell
+            production. It can affect red blood cells, white blood cells, or platelets, impacting overall health.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-6 mb-4 reveal d2">
+        <div class="section-card">
+          <h2 class="title-accent">Symptoms</h2>
+          <div class="underline"></div>
+          <p class="lead">Common signs of blood cancer may include:</p>
+          <ul class="list-check">
+            <li>Persistent fatigue or weakness</li>
+            <li>Frequent infections or fevers</li>
+            <li>Unexplained weight loss</li>
+            <li>Easy bruising or bleeding</li>
+            <li>Swollen lymph nodes or bones</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-6 mb-4 reveal d3">
+        <div class="section-card">
+          <h2 class="title-accent">Causes</h2>
+          <div class="underline"></div>
+          <p class="lead">
+            The exact causes of blood cancer are not always clear, but several genetic and environmental factors may increase risk.
+          </p>
+          <ul class="list-check">
+            <li>Genetic mutations affecting blood cell growth</li>
+            <li>Exposure to radiation or certain chemicals</li>
+            <li>Family history of blood disorders</li>
+            <li>Previous chemotherapy or cancer treatments</li>
+            <li>Immune system disorders</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="col-lg-6 mb-4 reveal d4">
+        <div class="section-card">
+          <h2 class="title-accent">Treatment &amp; Support</h2>
+          <div class="underline"></div>
+          <p class="lead">
+            Blood cancer treatment depends on type and stage, and early detection improves outcomes. Supportive care is essential.
+          </p>
+          <ul class="list-check">
+            <li>Chemotherapy and targeted therapy</li>
+            <li>Radiation therapy</li>
+            <li>Stem cell or bone marrow transplant</li>
+            <li>Immunotherapy</li>
+            <li>Supportive care and symptom management</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% include "footer.html" %}

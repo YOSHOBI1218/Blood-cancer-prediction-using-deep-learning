@@ -1,0 +1,113 @@
+{% load static %}
+
+{% include "header.html"%}
+
+<!-- start banner Area -->
+<section class="banner-area relative" id="home">
+  <div class="overlay overlay-bg"></div>
+  <div class="container">
+    <div class="row fullscreen d-flex justify-content-center align-items-center">
+      <div class="banner-content col-lg-9 col-md-12 justify-content-center">
+        <h1>Blood Cancer </h1>
+        <p class="text-white mx-auto">
+          Blood cancers are a group of cancers that affect the blood, bone marrow, and lymphatic system.
+          Symptoms can be subtle at first. Evaluation by a qualified clinician is essential for diagnosis and care.
+        </p>
+        <a href="{% url 'asd' %}" class="primary-btn header-btn text-uppercase mt-10">
+          Check Your Risk
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End banner Area -->
+
+<!-- Start service Area -->
+<section class="service-area section-gap">
+  <div class="container">
+    <div class="row d-flex justify-content-center">
+      <div class="col-md-12 pb-40 header-text text-center">
+        <h1 class="pb-10">Common signs &amp; symptoms</h1>
+        <p>Some frequently reported symptoms are listed below. Having these does not mean you have cancer—please consult a doctor.</p>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col-lg-3 col-md-6">
+        <div class="single-service">
+          <img class="img-fluid" src="{% static 'img/sho11.jpg' %}" alt="Persistent fatigue or weakness">
+          <a href="#"><h4>Persistent fatigue or weakness</h4></a>
+          <p>
+            Ongoing tiredness, shortness of breath, or pale skin may occur (often related to anemia). If symptoms persist, seek medical advice.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="single-service">
+          <img class="img-fluid" src="{% static 'img/sho2.jpg' %}" alt="Frequent infections or fever">
+          <a href="#"><h4>Frequent infections or fever</h4></a>
+          <p>
+            Recurrent fevers, night sweats, or infections that are hard to clear can be associated with blood cancers and warrant evaluation.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="single-service">
+          <img class="img-fluid" src="{% static 'img/sho3.jpg' %}" alt="Easy bruising or bleeding">
+          <a href="#"><h4>Easy bruising or bleeding</h4></a>
+          <p>
+            Nosebleeds, bleeding gums, or tiny red spots on the skin (petechiae) can signal low platelets. Please consult a clinician promptly.
+          </p>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <div class="single-service">
+          <img class="img-fluid" src="{% static 'img/sho4.jpg' %}" alt="Swollen lymph nodes or bone pain">
+          <a href="#"><h4>Swollen nodes or bone pain</h4></a>
+          <p>
+            Painless swelling in the neck, armpits, or groin, fullness under the left ribs (spleen), or bone/joint pain can occur in some types.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End service Area -->
+
+<!-- Start home-about Area -->
+<section class="home-about-area section-gap relative">
+  <div class="container">
+    <div class="row align-items-center justify-content-end">
+      <div class="col-lg-6 no-padding home-about-right">
+        <h1 class="text-white">
+          Understanding the impact of<br>blood cancer
+        </h1>
+        <p>
+          Blood cancers can affect blood cell production and immune function, leading to fatigue, infections, and bleeding issues.
+          Treatment options vary by type and stage and may include chemotherapy, targeted therapy, immunotherapy, or stem cell transplant.
+          Early medical assessment improves planning and care outcomes.
+        </p>
+        <div class="row no-gutters">
+          <div class="single-services col">
+            <span class="lnr lnr-diamond"></span>
+            <a href="{% url 'about' %}">
+              <h4 class="text-white">Read More</h4>
+            </a>
+          </div>
+        </div>
+        <p class="mt-3 text-white-50" style="opacity:.9">
+          <small><em>Disclaimer:</em> This site is for educational purposes and not a substitute for professional medical advice.</small>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<hr>
+<br>
+
+{% include "footer.html" %}
